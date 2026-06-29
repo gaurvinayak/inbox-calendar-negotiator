@@ -1,6 +1,20 @@
 # Inbox → Calendar Negotiator
 
-Turn a tangled scheduling email thread into ranked meeting slots, a ready-to-send reply email, and a downloadable `.ics` calendar file — instantly, offline, with zero paid APIs and zero build step.
+Paste a scheduling email thread and each participant's availability and timezone; the app computes fairness-ranked meeting slots that work for everyone and drafts a reply plus a downloadable `.ics` invite. It runs fully offline with transparent overlap and timezone logic — no paid API required. A clearly-marked NLP/LLM stub is included as the upgrade path for smarter parsing.
+
+## Screenshot
+
+![Inbox-to-Calendar Negotiator screenshot](screenshot.png)
+
+## Setup & Run
+
+**No install, no build step required.**
+
+Option A — open `index.html` directly in your browser.
+
+Option B (recommended) — from this folder run `python -m http.server 8000` then open http://localhost:8000 (or use `npx serve`).
+
+All data stays in your browser via localStorage — no account, no backend.
 
 ## Problem
 
@@ -16,19 +30,6 @@ Scheduling a meeting across multiple people and timezones is slow and error-pron
 6. **Reply email drafter** — Generates a polished, editable reply email proposing the selected slot(s) with per-recipient local times. Copy to clipboard.
 7. **`.ics` export** — Downloads a valid RFC 5545 `.ics` file (UTC `Z` timestamps) for import into any calendar app.
 8. **localStorage persistence** — State restores on reload; Reset reseeds sample data.
-
-## How to Run
-
-**No install, no build step required.**
-
-Double-click `index.html` — it opens directly in your browser via `file://`.
-
-Or serve it locally:
-
-```bash
-python -m http.server 8080
-# then open http://localhost:8080
-```
 
 ## How It Works
 
